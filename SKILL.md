@@ -5,10 +5,11 @@ description: Query and maintain a personal wiki of LLM knowledge. Wiki is an gro
 
 # LLM Wiki
 ## Actions
-1. **Ingest**: process the raw file and summarize it into a wiki page. Use Ingest Workflow.
-2. **Query**: read index to find and read relevant pages to generate an answer based on queried knowledge. Use Query Workflow
-3. **Health**: check wiki base for basic errors. Run every session. Use Health Workflow.
-4. **Lint**: expensive optimization of the knowledge base. Use Lint Workflow.
+1. **Init**: create a new wiki base. Use Init Workflow.
+2. **Ingest**: process the raw file and summarize it into a wiki page. Use Ingest Workflow.
+3. **Query**: read index to find and read relevant pages to generate an answer based on queried knowledge. Use Query Workflow
+4. **Health**: check wiki base for basic errors. Run every session. Use Health Workflow.
+5. **Lint**: expensive optimization of the knowledge base. Use Lint Workflow.
 
 ## Wiki Directories
 ```
@@ -31,6 +32,19 @@ tags: [Keyword Tags]
 sources: [Source Pages]
 last-updated: YYYY-MM-DD
 ```
+
+## Init Workflow
+
+Triggered by: "init"
+
+Initialize the wiki base structure defined in Wiki Directories using `scripts/init_wiki.py`.
+
+Steps:
+1. Locate the repository root (the directory containing `SKILL.md` and `scripts/`).
+2. Run `python3 scripts/init_wiki.py` from the repository root. If working from another directory, run `python3 <root>/scripts/init_wiki.py --root <root>` instead. Requires Python 3 and uses only the standard library.
+3. Review the script output: `created:` lists newly created directories and files, while `exists:` lists items that were already present. The script is idempotent and never overwrites existing files or modifies files in `raw/`.
+4. Verify that `raw/` and `wiki/` exist, including `wiki/index.md`, `wiki/log.md`, `wiki/overview.md`, and the `sources/`, `entities/`, `concepts/`, and `syntheses/` subdirectories.
+5. If this is a fresh wiki, ask the user for the wiki's topic and purpose, update `wiki/overview.md` accordingly (setting `last-updated` to `YYYY-MM-DD`), and append an initialization entry with the date to `wiki/log.md`. If the wiki already existed, report its current state without changing existing pages.
 
 ## Ingest Workflow
 
