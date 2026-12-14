@@ -16,7 +16,14 @@ raw/              # Fixed source files - never modify these files
 wiki/
 	index.md      # Table of contents for the wiki - update when applying changes
 	log.md        # Append-only choronological record
-	overview.md   # 
+	overview.md   # Summary of the wiki and its purpose
+  sources/      # One summary page per source document
+  entities/     # People, companies, projects, products
+  concepts/     # Ideas, frameworks, methods, theories
+  syntheses/    # Saved query answers
+tools/
+  health.py     # Health check script
+  query.py      # Query script
 ```
 
 ## Page Format
@@ -29,5 +36,75 @@ last-updated: YYYY-MM-DD
 ```
 
 ## Ingest Workflow
+
+Triggered by: "ingest"
+
+Process the given raw file and store its summary in a wiki page.
+
+Steps:
+1. Read the raw file and extract its content.
+2. Read the `wiki/index.md` and `wiki/log.md` to get the current context of the wiki.
+3. Generate a `wiki/sources/<source_name>.md` page with the summary of the raw file according to the templates below.
+4. Update the `wiki/index.md` to include the new source page.
+5. Update the `wiki/overview.md` to include the new source page.
+6. Update/create entity and concept pages as needed based on the content of the raw file.
+7. Update/create concept pages as needed based on the content of the raw file.
+8. Update the `wiki/log.md` with a record of the ingestion, including the source file name and date.
+
+### Default Source Page Template:
+```
+title: "Page Title"
+type: source / entity / concept / synthesis
+tags: [Keyword Tags]
+sources: [Source Pages]
+last-updated: YYYY-MM-DD
+
+## Summary
+<Summary of the raw file content. No more than 5 sentences.>
+
+## Key Points (No more than 10)
+- <Key point 1>
+- <Key point 2>
+...
+- <Key point N>
+
+## Connections
+<Relations to other entities and concepts IN THIS WIKI.>
+- [[Entity/Concept Name]]: <Description of the connection>
+- [[Entity/Concept Name]]: <Description of the connection>
+
+## Contradictions
+<Relations to other entities and concepts IN THIS WIKI that contradict this page.>
+- [[Entity/Concept Name]]: <Description of the contradiction>
+```
+
+### Scientific Paper Source Page Template:
+```
+title: "Page Title"
+type: source
+tags: [Keyword Tags]
+sources: [Source Pages]
+last-updated: YYYY-MM-DD  
+
+## Abstract
+<Summary of the abstract. No more than 5 sentences.>
+
+## Key Contributions (No more than 5)
+- <Contribution 1>
+- <Contribution 2>
+...
+- <Contribution N>
+
+## Methodology
+<Summary of the methodology. No more than 5 sentences.>
+
+## Results
+<Summary of the results. No more than 3 sentences.>
+
+## Connections 
+<Relations to other entities and concepts IN THIS WIKI. No more than 5 connections.>
+- [[Entity/Concept Name]]: <Description of the connection>
+- [[Entity/Concept Name]]: <Description of the connection>
+```
 
 
