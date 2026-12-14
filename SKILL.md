@@ -118,4 +118,13 @@ last-updated: YYYY-MM-DD
 - [[Entity/Concept Name]]: <Description of the connection>
 ```
 
+## Query Workflow
+
+Triggered by: "query"
+
+Steps:
+1. Read the `wiki/index.md` and look for relevant pages based on the query.
+2. Read these pages
+3. Generate an answer based on the content of the relevant pages, including citations to the source pages.
+4. Ask wheather to save the answer as a synthesis page in `wiki/syntheses/`. If yes, create a new synthesis page with the answer and update `wiki/index.md` and `wiki/log.md` accordingly.
 
