@@ -21,9 +21,6 @@ wiki/
   entities/     # People, companies, projects, products
   concepts/     # Ideas, frameworks, methods, theories
   syntheses/    # Saved query answers
-tools/
-  health.py     # Health check script
-  query.py      # Query script
 ```
 
 ## Page Format
