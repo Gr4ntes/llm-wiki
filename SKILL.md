@@ -128,3 +128,29 @@ Steps:
 3. Generate an answer based on the content of the relevant pages, including citations to the source pages.
 4. Ask wheather to save the answer as a synthesis page in `wiki/syntheses/`. If yes, create a new synthesis page with the answer and update `wiki/index.md` and `wiki/log.md` accordingly.
 
+## Health Workflow
+
+Triggered by: "health"
+
+Check the wiki for basic errors using `scripts/health.py`.
+
+Steps:
+1. Run `python3 scripts/health.py --no-save` from the repository root (or `python3 <root>/scripts/health.py --root <root> --no-save` from another directory). Exit codes: `0` = healthy, `1` = issues found, `2` = wiki not initialized.
+2. If exit code is `2`, offer to run the Init Workflow first.
+3. Present the summary and list every inconsistency to the user: structural issues, empty/stub pages, broken index links, unindexed pages, and sources missing an ingest record in `wiki/log.md`.
+4. Ask the user whether to save the report as `wiki/health-report.md`. If yes, run `python3 scripts/health.py --yes`.
+
+## Lint Workflow
+
+Triggered by: "lint"
+
+Thorough check of the knowledge base for inconsistences. 
+
+Check for:
+- contradictions between pages
+- stale claims that newer sources have superseded
+- orphan pages with no inbound links
+- important concepts mentioned but lacking their own page
+- missing cross-references
+
+Output a lint report and ask if the user wants it saved to `wiki/lint-report.md`.
