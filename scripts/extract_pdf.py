@@ -75,7 +75,7 @@ def reading_order(items, width):
 
 def extract(pdf, root, vision, previews):
     try:
-        import pymupdf
+        import pymupdf  # pyright: ignore[reportMissingImports]
     except ImportError:
         raise ValueError("Run with uv run or install 'PyMuPDF>=1.24.3' with pip.") from None
 

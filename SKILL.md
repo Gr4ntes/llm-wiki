@@ -18,6 +18,7 @@ wiki/
 	index.md      # Table of contents for the wiki - update when applying changes
 	log.md        # Append-only choronological record
 	overview.md   # Summary of the wiki and its purpose
+  .meta/        # Local SQLite search cache, keep out of version control
   assets/       # Only images referenced by wiki pages
   sources/      # One summary page per source document
   entities/     # People, companies, projects, products
@@ -135,8 +136,8 @@ last-updated: YYYY-MM-DD
 Triggered by: "query"
 
 Steps:
-1. Read the `wiki/index.md` and look for relevant pages based on the query.
-2. Read these pages
+1. Search by keywords with `python3 "<skill>/scripts/search.py" --root "<workspace>" "<keywords>"`. Optionally append `--type concept` to filter by frontmatter type (`source`, `entity`, `concept`, or `synthesis`). All query words must appear in the page title or body. SQLite FTS5 refreshes `wiki/.meta/search.db` on each search.
+2. Read relevant pages from the ranked results. If search is unavailable or misses relevant material, consult `wiki/index.md`.
 3. Generate an answer based on the content of the relevant pages, including citations to the source pages.
 4. Ask wheather to save the answer as a synthesis page in `wiki/syntheses/`. If yes, create a new synthesis page with the answer and update `wiki/index.md` and `wiki/log.md` accordingly.
 
